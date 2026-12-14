@@ -23,6 +23,17 @@ no backend.
 - Sticky "book a table" bar on phones, restaurant schema.org markup, `hreflang`
   between the two languages.
 
+## Photographs
+
+The photographs are stock, downloaded from Pexels and served from `assets/img/` in
+this repository, so nothing depends on someone else's server. They are covered by
+the Pexels licence, which allows commercial use without attribution. Pexels photo
+IDs: 31071253, 12181619, 28635476, 8352777, 37030068, 6631954, 24357593, 40758404.
+
+They are placeholders for the client's own photography. On a real job every image
+is replaced with photographs of that clinic's/restaurant's own rooms and dishes,
+taken on site.
+
 ## What is not real
 
 Demonstration site. The restaurant, its chef, the reviews of the menu and the
