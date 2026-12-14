@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitoun — contemporary Egyptian kitchen, Zamalek, Cairo</title>
+<meta name="description" content="Zeitoun in Zamalek: a small seasonal menu of Egyptian cooking, charcoal grill, and a kitchen open to the room. Book a table.">
+<link rel="alternate" hreflang="ar" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<meta property="og:title" content="Zeitoun — contemporary Egyptian kitchen">
+<meta property="og:description" content="A small menu that changes with the season. Charcoal grill. Zamalek, Cairo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312100d'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23e2a33f' font-family='serif'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>:root{--f-disp:"Cormorant Garamond",Georgia,serif}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.01em}
+h1{line-height:1.05}</style>
+</head>
+<body>
+
+<header class="top" id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Zeitoun<em>زيتون</em></a>
+    <nav class="navlinks">
+      <a href="#menu">Menu</a>
+      <a href="#kitchen">Kitchen</a>
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="navright">
+      <a class="langsw" href="../" hreflang="ar">عربي</a>
+      <a class="pill" href="#reserve">Book a table</a>
+      <button class="menubtn" id="menubtn" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <a href="#menu">Menu</a>
+  <a href="#kitchen">Kitchen</a>
+  <a href="#story">Story</a>
+  <a href="#visit">Visit</a>
+  <a href="../">العربية</a>
+  <a class="pill" href="#reserve">Book a table</a>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="glow"></div>
+  <div class="arch" aria-hidden="true">
+    <svg viewBox="0 0 600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#3a332b" stroke-width="1">
+        <path d="M300 120c90 0 150 60 150 150v520H150V270c0-90 60-150 150-150z"/>
+        <path d="M300 200c60 0 100 42 100 104v486H200V304c0-62 40-104 100-104z"/>
+        <path d="M300 280c32 0 56 26 56 64v446H244V344c0-38 24-64 56-64z"/>
+        <circle cx="300" cy="170" r="6" fill="#e2a33f" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="overline">Contemporary Egyptian kitchen · Zamalek</div>
+    <h1>The food we grew up<br>with,<span>cooked differently.</span></h1>
+    <p class="sub">A short menu that changes each season, vegetables from two farms in Fayoum, and everything grilled over Egyptian charcoal. The kitchen is open to the room, so you can watch your plate being made.</p>
+    <div class="cta">
+      <a class="btn-solid" href="#reserve">Book a table</a>
+      <a class="btn-line" href="#menu">See the menu</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>Open daily</b>1 pm – midnight</div>
+      <div><b>14 Brazil Street</b>Zamalek, ground floor</div>
+      <div><b>34 tables</b>and a terrace on the street</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="row">
+    <span>Charcoal grill</span><span>Seasonal vegetables</span><span>Baladi bread baked hourly</span><span>Menu changes each season</span><span>Street terrace</span>
+    <span>Charcoal grill</span><span>Seasonal vegetables</span><span>Baladi bread baked hourly</span><span>Menu changes each season</span><span>Street terrace</span>
+  </div>
+</div>
+
+
+<div class="photoband">
+  <img src="../assets/img/room-1200.jpg" srcset="../assets/img/room-700.jpg 700w, ../assets/img/room-1200.jpg 1200w" sizes="100vw" width="1200" height="800" loading="lazy" decoding="async" alt="The Zeitoun dining room at night">
+  <div class="cap"><small>The room</small>34 tables, and a terrace on the street</div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-label"><span class="overline">Menu</span></div>
+    <h2>What is being served this week</h2>
+    <p style="color:#a99d8d;font-size:.9rem;margin-top:12px;max-width:52ch">The menu follows the season, so a dish can disappear for a few weeks. This is the current one.</p>
+
+    <div class="menu-tabs" id="tabs">
+      <button class="on" data-cat="all">All</button>
+      <button data-cat="start">Mezze</button>
+      <button data-cat="main">Main plates</button>
+      <button data-cat="sweet">Desserts</button>
+    </div>
+
+    <div id="menuGrid">
+    <div class="mgroup" data-cat="start">
+      <h3 class="mhead">Mezze</h3>
+      <div class="menu-grid">
+        <article class="dish" data-cat="start"><h3>Charred baba ghanoush</h3><span class="p">110</span><p class="d">Aubergine roasted on charcoal, tahini, lemon, pomegranate.</p></article>
+        <article class="dish" data-cat="start"><h3>Hummus with tahini</h3><span class="p">95</span><p class="d">Chickpeas cooked in house, olive oil from Siwa.</p></article>
+        <article class="dish" data-cat="start"><h3>Vine leaves<span class="tag">Chef's pick</span></h3><span class="p">130</span><p class="d">Rolled thin, rice with parsley and lemon, olive oil.</p></article>
+        <article class="dish" data-cat="start"><h3>Baladi salad</h3><span class="p">85</span><p class="d">Tomato, cucumber, onion, chilli, sumac.</p></article>
+        <article class="dish" data-cat="start"><h3>Cheese sambousek</h3><span class="p">105</span><p class="d">Thin crisp pastry, fresh cheese with mint.</p></article>
+        <article class="dish" data-cat="start"><h3>Beetroot tahini</h3><span class="p">90</span><p class="d">Roasted beetroot, tahini, cumin.</p></article>
+      </div>
+    </div>
+    <div class="mgroup" data-cat="main">
+      <h3 class="mhead">Main plates</h3>
+      <div class="menu-grid">
+        <article class="dish" data-cat="main"><h3>Kofta with olives and lemon<span class="tag">Most ordered</span></h3><span class="p">420</span><p class="d">Minced lamb over charcoal, black olives, pickled onion, rice with vermicelli.</p></article>
+        <article class="dish" data-cat="main"><h3>Chicken with thyme</h3><span class="p">340</span><p class="d">Half a chicken marinated in thyme and lemon, potatoes from the oven.</p></article>
+        <article class="dish" data-cat="main"><h3>Okra with beef</h3><span class="p">320</span><p class="d">Small okra, beef, tomato sauce with garlic.</p></article>
+        <article class="dish" data-cat="main"><h3>Molokhia with chicken</h3><span class="p">300</span><p class="d">Molokhia chopped by hand, chicken broth, white rice.</p></article>
+        <article class="dish" data-cat="main"><h3>Grilled sea bream</h3><span class="p">480</span><p class="d">Whole fish over charcoal, tahini salad and bread.</p></article>
+        <article class="dish" data-cat="main"><h3>Feteer meshaltet with beef</h3><span class="p">380</span><p class="d">Layered pastry with samna, filled with minced beef.</p></article>
+        <article class="dish" data-cat="main"><h3>Rice in the oven</h3><span class="p">180</span><p class="d">Baked with milk and stock, served with any main plate.</p></article>
+      </div>
+    </div>
+    <div class="mgroup" data-cat="sweet">
+      <h3 class="mhead">Desserts</h3>
+      <div class="menu-grid">
+        <article class="dish" data-cat="sweet"><h3>Om Ali</h3><span class="p">140</span><p class="d">With nuts and clotted cream, baked in a small dish.</p></article>
+        <article class="dish" data-cat="sweet"><h3>Kunafa with nuts</h3><span class="p">150</span><p class="d">Fine kunafa, nuts, light syrup.</p></article>
+        <article class="dish" data-cat="sweet"><h3>Rice pudding with cinnamon</h3><span class="p">110</span><p class="d">Buffalo milk, served cold.</p></article>
+        <article class="dish" data-cat="sweet"><h3>Date biscuits</h3><span class="p">90</span><p class="d">With Turkish coffee or mint tea.</p></article>
+      </div>
+    </div>
+    </div>
+
+    <div class="signatures">
+      <article class="sig"><img src="../assets/img/grill-chicken-1200.jpg" srcset="../assets/img/grill-chicken-700.jpg 700w, ../assets/img/grill-chicken-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 32vw" width="1200" height="900" loading="lazy" decoding="async" alt="Chicken grilled over charcoal"><div class="meta"><b>Chicken with thyme</b><span>340</span></div></article>
+      <article class="sig"><img src="../assets/img/grill-fish-1200.jpg" srcset="../assets/img/grill-fish-700.jpg 700w, ../assets/img/grill-fish-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 32vw" width="1200" height="900" loading="lazy" decoding="async" alt="Whole sea bream grilled over charcoal"><div class="meta"><b>Grilled sea bream</b><span>480</span></div></article>
+      <article class="sig"><img src="../assets/img/falafel-1200.jpg" srcset="../assets/img/falafel-700.jpg 700w, ../assets/img/falafel-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 32vw" width="1200" height="900" loading="lazy" decoding="async" alt="Falafel fresh from the fryer"><div class="meta"><b>House falafel</b><span>75</span></div></article>
+    </div>
+    <p class="menu-note">Prices in Egyptian pounds, plus 12% service. Plenty of vegetarian plates; ask the waiter and he will walk you through them. Cards accepted.</p>
+  </div>
+</section>
+
+<section id="kitchen" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-label"><span class="overline">The kitchen</span></div>
+    <div class="kitchen">
+      <article class="kcard reveal"><img src="../assets/img/charcoal-1200.jpg" srcset="../assets/img/charcoal-700.jpg 700w, ../assets/img/charcoal-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 32vw" width="1200" height="800" loading="lazy" decoding="async" alt="Charcoal grill"><div class="kbody"><div class="n">01</div><h3>Egyptian charcoal, not gas</h3><p>Everything grilled over charcoal on a grill open to the room. The smoke is part of the place and we do not try to hide it.</p></div></article>
+      <article class="kcard reveal"><img src="../assets/img/kitchen-chef-1200.jpg" srcset="../assets/img/kitchen-chef-700.jpg 700w, ../assets/img/kitchen-chef-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 32vw" width="1200" height="800" loading="lazy" decoding="async" alt="A chef working in the kitchen"><div class="kbody"><div class="n">02</div><h3>Vegetables from Fayoum</h3><p>We buy from the same two farms every week and write the menu after seeing what they have. If the okra is not good this week, there is no okra.</p></div></article>
+      <article class="kcard reveal"><img src="../assets/img/dining-1200.jpg" srcset="../assets/img/dining-700.jpg 700w, ../assets/img/dining-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 32vw" width="1200" height="800" loading="lazy" decoding="async" alt="Tables in the dining room"><div class="kbody"><div class="n">03</div><h3>Grandmother's notebook</h3><p>Half the recipes come from a handwritten notebook. The other half were worked out in this kitchen over seven years.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap grid2">
+    <div>
+      <div class="overline">Story</div>
+      <h2 style="margin-top:10px">We started with six tables in 2019</h2>
+      <p>The space was a car-parts shop in a 1940s building on a quiet Zamalek street. We spent a year cleaning and repairing it, and left the original wall as it was.</p>
+      <p>Today there are 34 tables and a terrace on the street, and the kitchen is the same size. That is why the menu is small: eighteen dishes in season, not eighty.</p>
+      <div class="pull">"We are not serving Egyptian food to tourists. We are serving what we cook at home, done properly."</div>
+    </div>
+    <div>
+      <div class="story-shot"><img src="../assets/img/grand-room-1200.jpg" srcset="../assets/img/grand-room-700.jpg 700w, ../assets/img/grand-room-1200.jpg 1200w" sizes="(max-width:759px) 92vw, 45vw" width="1200" height="800" loading="lazy" decoding="async" alt="The dining room from inside"></div>
+      <div class="nums">
+        <div><b>2019</b><span>opened</span></div>
+        <div><b>18</b><span>dishes on the menu</span></div>
+        <div><b>2</b><span>farms we buy from</span></div>
+      </div>
+      <p style="font-size:.85rem;color:#6a5f52;margin-top:22px">Chef Hala Mansour cooked in kitchens in Cairo and Alexandria before Zeitoun, and writes the menu herself each season.</p>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-label"><span class="overline">Visit</span></div>
+    <div class="visit">
+      <div class="vblock reveal">
+        <h3>Hours</h3>
+        <div class="hrow"><span>Saturday – Thursday</span><em>1:00 pm – 12:00 am</em></div>
+        <div class="hrow"><span>Friday</span><em>2:00 pm – 12:00 am</em></div>
+        <div class="hrow"><span>Kitchen closes</span><em>11:15 pm</em></div>
+        <p style="margin-top:14px">Last dinner booking is 10:45 pm. On Fridays we open after prayers and take no bookings before 2 pm.</p>
+      </div>
+      <div class="vblock reveal">
+        <h3>Getting there</h3>
+        <p>14 Brazil Street, Zamalek, ground floor — on the corner with Shagar Street.</p>
+        <p style="margin-top:8px">Street parking on the side road after 8 pm. Safaa Hegazy metro is a 12-minute walk.</p>
+        <p style="margin-top:12px"><a href="https://maps.google.com/?q=Brazil+Street+Zamalek+Cairo" target="_blank" rel="noopener" style="color:var(--saffron);border-bottom:1px solid #3a332b">Open in Maps</a></p>
+        <p style="margin-top:12px">Delivery through the usual apps in Zamalek and Gezira, 6 pm to 11 pm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <div class="sec-label"><span class="overline">Reservations</span></div>
+    <h2>Book a table</h2>
+    <div class="res">
+      <form id="resform" novalidate>
+        <div class="res row2" style="margin-top:0">
+          <fieldset class="fieldset">
+            <legend>Guests</legend>
+            <div class="chips" id="party">
+              <button type="button" class="chip" data-v="2">2</button>
+              <button type="button" class="chip on" data-v="3">3</button>
+              <button type="button" class="chip" data-v="4">4</button>
+              <button type="button" class="chip" data-v="6">6</button>
+              <button type="button" class="chip" data-v="8+">8+</button>
+            </div>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend>Date</legend>
+            <input class="txt" type="date" id="date" required>
+          </fieldset>
+        </div>
+        <fieldset class="fieldset" style="margin-top:14px">
+          <legend>Time</legend>
+          <div class="chips" id="times">
+            <button type="button" class="chip">7:00 pm</button>
+            <button type="button" class="chip on">8:00 pm</button>
+            <button type="button" class="chip">8:30 pm</button>
+            <button type="button" class="chip">9:00 pm</button>
+            <button type="button" class="chip">9:30 pm</button>
+            <button type="button" class="chip">10:00 pm</button>
+          </div>
+        </fieldset>
+        <div class="row2" style="margin-top:14px">
+          <input class="txt" id="rname" placeholder="Name" required>
+          <input class="txt" id="rphone" type="tel" inputmode="tel" placeholder="Phone / WhatsApp" required>
+        </div>
+        <textarea class="txt" id="rnotes" rows="2" placeholder="Notes: terrace, high chair, birthday…" style="margin-top:14px"></textarea>
+        <button class="submit" type="submit" style="margin-top:14px">Send the booking on WhatsApp</button>
+        <p class="fine" style="margin-top:10px">Every booking is confirmed on WhatsApp within the hour during service. We hold the table for 20 minutes.</p>
+      </form>
+      <aside class="res-side">
+        <p class="note">More than ten people? Call +20 100 000 0000 and we will set up the small room for you.</p>
+        <p style="font-size:.85rem;color:#a99d8d;margin-top:14px">Two terrace tables are kept for smokers. If you would rather sit inside, say so in the notes.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo" style="font-size:1.3rem">Zeitoun<em>زيتون</em></div>
+        <p style="margin-top:10px;max-width:34ch">Contemporary Egyptian kitchen in Zamalek. Short menu, charcoal grill, seasonal vegetables.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <p><a href="#menu">Mezze</a></p>
+        <p><a href="#menu">Main plates</a></p>
+        <p><a href="#menu">Desserts</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+201000000000">+20 100 000 0000</a></p>
+        <p><a href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p><a href="https://maps.google.com/?q=Brazil+Street+Zamalek+Cairo" target="_blank" rel="noopener">14 Brazil St., Zamalek</a></p>
+        <p><a href="../" hreflang="ar">العربية</a></p>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Zeitoun</span><span>Commercial register 000000 · Restaurant licence, Ministry of Tourism</span></div>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <span>Open until midnight</span>
+  <a href="#reserve">Book a table</a>
+</div>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
