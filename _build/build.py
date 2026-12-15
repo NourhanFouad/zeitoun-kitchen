@@ -51,8 +51,8 @@ def head(title, desc, path, depth, og_img="assets/img/room-1200.jpg", lang="ar")
 def topbar(path, depth):
     r = rel(path, depth)
     return f"""<div class="topbar"><div class="wrap">
-<a href="tel:{PHONE}" dir="ltr">☎ {PHONE_TXT}</a>
-<span>الزمالك · مفتوح ١ظ–١٢م</span>
+<a href="tel:{PHONE}" dir="ltr">معاينة الحجز</a>
+<span>مطعم افتراضي · الزمالك</span>
 <a class="lang" href="{r}en/" hreflang="en">English</a>
 </div></div>
 """
@@ -389,7 +389,7 @@ def build_reserve():
         "اختار عدد الأفراد والتاريخ والساعة وشوف شكل رسالة الحجز. دي معاينة فقط، من غير حجز أو إرسال فعلي.",
         ['<a class="btn btn-primary" href="#form">جرّب نموذج الحجز</a>', '<a class="btn btn-ghost" href="../menu/">المنيو التجريبي</a>'],
         "مثال لطلب فيه التاريخ والساعة وعدد الأفراد",
-        ["مفيش رسوم حجز", "الأسعار على المنيو، مفيش رسوم خدمة", "خيارات نباتية في كل قسم"])
+        ["اختيار للتاريخ والعدد والساعة", "الأسعار في المنيو أمثلة", "مفيش دفع أو إرسال"])
     body += f"""<section class="band" id="form"><div class="wrap"><div class="split">
 <form class="bookform reveal" id="reserveform" novalidate>
 <div class="eyebrow" style="color:var(--saffron);font-size:.72rem;letter-spacing:.3em">عدد الأفراد</div>
