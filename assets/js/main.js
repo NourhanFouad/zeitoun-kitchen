@@ -36,17 +36,16 @@
   function runCounter(el) {
     var target = parseFloat(el.getAttribute('data-count'));
     var final = el.getAttribute('data-final') || String(target);
-    if (reduce) { el.textContent = final; return; }
-    var start = performance.now(), dur = 1300;
-    function step(t) {
-      var p = Math.min(1, (t - start) / dur), eased = 1 - Math.pow(1 - p, 3);
-      var v = target * eased;
-      el.textContent = p < 1
-        ? (target % 1 ? arabic(v.toFixed(1)) : arabic(Math.round(v).toLocaleString('en-US')))
-        : final;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+    var done = false;
+    function finish() { if (done) return; done = true; el.textContent = final; }
+    if (reduce) { finish(); return; }
+    var t0 = Date.now(), dur = 1300;
+    var timer = setInterval(function () {
+      var p = Math.min(1, (Date.now() - t0) / dur), eased = 1 - Math.pow(1 - p, 3), v = target * eased;
+      if (p >= 1) { clearInterval(timer); finish(); return; }
+      el.textContent = target % 1 ? arabic(v.toFixed(1)) : arabic(Math.round(v).toLocaleString('en-US'));
+    }, 50);
+    setTimeout(finish, dur + 250);
   }
   var nums = document.querySelectorAll('[data-count]');
   if ('IntersectionObserver' in window) {
