@@ -385,10 +385,10 @@ def build_reserve():
     depth = 1
     party_chips = "".join(f'<button type="button" class="chip{" on" if p=="٢" else ""}">{p}</button>' for p in ["١","٢","٣","٤","٥","٦","٨","١٠"])
     time_chips = "".join(f'<button type="button" class="chip{" on" if t=="٨:٣٠م" else ""}">{t}</button>' for t in ["١:٣٠م","٣:٠٠م","٦:٠٠م","٧:٣٠م","٨:٣٠م","١٠:٠٠م"])
-    body = hero("الحجز", "احجز ترابيزة، والتأكيد بيوصلك في نفس اليوم.",
-        "الحجز مش محتاج مكالمة. اختار عدد الأفراد والتاريخ والساعة، اكتب اسمك ورقمك، والرسالة بتتفتح على واتساب فيها كل حاجة. بنأكد الترابيزة في نفس اليوم.",
-        ['<a class="btn btn-primary" href="#form">احجز دلوقتي</a>', f'<a class="btn btn-ghost" href="tel:{PHONE}" dir="ltr">أو اتصل {PHONE_TXT}</a>'],
-        "تأكيد في نفس اليوم · الترابيزة محفوظة ٢٠ دقيقة · إلغاء مجاني قبل ٣ ساعات",
+    body = hero("الحجز", "اختار الترابيزة وعاين رسالة الحجز.",
+        "اختار عدد الأفراد والتاريخ والساعة وشوف شكل رسالة الحجز. دي معاينة فقط، من غير حجز أو إرسال فعلي.",
+        ['<a class="btn btn-primary" href="#form">جرّب نموذج الحجز</a>', '<a class="btn btn-ghost" href="../menu/">المنيو التجريبي</a>'],
+        "مثال لطلب فيه التاريخ والساعة وعدد الأفراد",
         ["مفيش رسوم حجز", "الأسعار على المنيو، مفيش رسوم خدمة", "خيارات نباتية في كل قسم"])
     body += f"""<section class="band" id="form"><div class="wrap"><div class="split">
 <form class="bookform reveal" id="reserveform" novalidate>
@@ -415,7 +415,7 @@ def build_reserve():
 </div>{seccTA("مش لاقي ميعاد؟ ابعث على واتساب وبنشوف أقرب بديل.", "https://wa.me/201000000000", "اسأل على واتساب")}</div></section>"""
     body += endcta(depth=depth)
     return page("reserve/", "حجز ترابيزة | زيتون، الزمالك",
-                "احجز ترابيزة في زيتون: اختار العدد والتاريخ والساعة، والطلب بيتبعت على واتساب. تأكيد في نفس اليوم.", depth, body, trail=[("الحجز", "")])
+                "معاينة طلب حجز في زيتون: اختار العدد والتاريخ والساعة بدون حجز أو إرسال حقيقي.", depth, body, trail=[("الحجز", "")])
 
 
 def build_404():
