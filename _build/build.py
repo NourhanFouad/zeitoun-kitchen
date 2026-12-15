@@ -237,7 +237,7 @@ def build_home():
     figs = "".join(f'<figure class="{"g-wide" if i==0 else ""}" data-full="assets/img/{n}-1200.jpg" data-cap="{c}" tabindex="0" role="button" aria-label="تكبير: {c}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>' for i, (n, c, a, cl) in enumerate(g))
     body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">المكان</div><h2>الصالة زي ما هي</h2></div>
 <div class="gal reveal">{figs}</div>{seccTA("٦ صور للمكان والمطبخ، بحجم كبير.", "gallery/", "شوف الصور")}</div></section>"""
-    body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">كلام الزباين</div><h2>تقييمات من جوجل</h2></div>
+    body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">كلام الزباين</div><h2>أمثلة لتقييمات الزباين</h2></div>
 {reviews()}</div></section>"""
     body += f"""<section class="band"><div class="wrap"><div class="split">
 <div class="reveal"><div class="eyebrow">الزيارة</div><h2>١٤ شارع البرازيل، الزمالك</h2>
@@ -321,7 +321,7 @@ def build_gallery():
         ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../visit/">العنوان والمواعيد</a>'],
         "٦ صور · ٣٤ ترابيزة · مطبخ مفتوح على الصالة",
         ["زيارة بدون حجز مش مضمونة بعد ٨", "إلغاء مجاني قبل ٣ ساعات"])
-    body += f'<section class="band"><div class="wrap"><div class="gal reveal">{figs}</div>{seccTA("الصور مش بتوصف الأكل — المنيو فيه صورة لكل طبق رئيسي.", "../menu/", "شوف المنيو")}</div></section>'
+    body += f'<section class="band"><div class="wrap"><div class="gal reveal">{figs}</div>{seccTA("المنيو فيه صور مرجعية لأطباق مختارة.", "../menu/", "شوف المنيو")}</div></section>'
     body += endcta(depth=depth)
     return page("gallery/", "صور المطعم | زيتون، الزمالك",
                 "صور من مطعم زيتون في الزمالك: الصالة، المشوى على الفحم، والمطبخ المفتوح.", depth, body, trail=[("الصور", "")])
@@ -466,5 +466,41 @@ def main():
     build_en(); build_404(); build_sitemap()
     print("built %d pages" % (len(PAGES) + 1))
 
+
+def label_demo():
+    from pathlib import Path
+    from html import escape
+    import re
+    from urllib.parse import urlsplit
+    stem=Path(ROOT).name
+    route='reserve'
+    for page in Path(ROOT).rglob('*.html'):
+        if '.git' in page.parts: continue
+        s=page.read_text(); en='<html lang="en"' in s
+        relative=page.relative_to(ROOT)
+        r='../'*len(relative.parts[:-1]) or './'
+        if relative.name=='404.html':
+            s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
+        notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأسعار والأرقام أمثلة · مفيش حجز أو إرسال حقيقي'
+        s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
+        s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+        s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
+        s=s.replace('0100 000 0000','معاينة الطلب').replace('+20 100 000 0000','Preview only')
+        s=s.replace('أمثلة لتقييمات الزباين','أمثلة لتقييمات الزباين').replace('تقييم جوجل من','مثال لتقييم من').replace('على جوجل','(تقييم تجريبي)').replace('on Google','(sample rating)').replace('من عملاء حقيقيين، مش وعد.','من بيانات افتراضية لتوضيح الفكرة.').replace('من عميل</div>','مثال افتراضي</div>').replace('مكتوبة بواسطة أطباء العيادة','محتوى تجريبي').replace('مكتوب بواسطة أطباء العيادة','محتوى تجريبي')
+        previews={'bareeq-dental':'ده عرض تجريبي لطلب الحجز. المواعيد للعرض بس.','zeitoun-kitchen':'ده عرض لطريقة حجز الترابيزة. مفيش أي حجز حقيقي.','mi3ad':'ده عرض لطريقة تجربة المنتج. مفيش اشتراك فعلي ولا تواصل.'}
+        def preview_form(m):
+            form=m[0]; form=re.sub(r'<form\b([^>]*)>',r'<form\1>',form, count=1)
+            form=re.sub(r'(<input\b[^>]*name="name"[^>]*)(>)',r'\1 value="اسم تجريبي" maxlength="80"\2',form)
+            form=re.sub(r'(<input\b[^>]*name="clinic"[^>]*)(>)',r'\1 value="عيادة تجريبية" maxlength="80"\2',form)
+            form=re.sub(r'<input\s+[^>]*name="phone"[^>]*>', '<input name="phone" value="رقم غير حقيقي" disabled>',form)
+            form=re.sub(r'(<button[^>]*type="submit"[^>]*>).*?(</button>)',r'\1عاينوا الرسالة\2',form,flags=re.S)
+            form=re.sub(r'<p class="fine"[^>]*>.*?</p>','',form,flags=re.S)
+            form=form.replace('type="submit"','type="submit" disabled data-preview-submit')
+            return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدموا بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
+        s=re.sub(r'<form\b[^>]*>.*?</form>',preview_form,s,flags=re.S)
+        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Portfolio demo. ' if en else 'نموذج بورتفوليو. '),s)
+        page.write_text(s)
+
 if __name__ == "__main__":
     main()
+    label_demo()

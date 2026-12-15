@@ -353,3 +353,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .photoband img{width:100%;height:100%;object-fit:cover}
 .dishgrid{align-items:start}
 .dish-card .tag{color:#d9e3b6;border-color:#4d5a34;background:#232a18}
+
+.demo-note{background:#fff0c6;color:#473112;text-align:center;padding:6px 16px;font:600 .83rem/1.5 system-ui,sans-serif}.demo-preview{background:#f3efe5;color:#231c15;padding:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}

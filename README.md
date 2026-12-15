@@ -46,3 +46,7 @@ photo of a different dish.
 
 The restaurant, address, phone, prices, reviews and ratings are invented for the demo.
 The WhatsApp number is a placeholder.
+
+## Portfolio demo safeguards
+
+Every page marks example data as fictional. Enquiry forms run as local message previews only, with no outbound phone, WhatsApp, booking, subscription, or payment action.

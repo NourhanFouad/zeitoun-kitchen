@@ -103,20 +103,21 @@
   chipSet(pchips, function (v) { party = v; });
   chipSet(tchips, function (v) { time = v; });
 
+  if (form) { var submit = form.querySelector("[data-preview-submit]"); if (submit) submit.disabled = false; }
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = form.name.value.trim(), phone = form.phone.value.trim();
-      if (name.length < 2 || phone.replace(/\D/g, '').length < 10) {
-        (name.length < 2 ? form.name : form.phone).focus();
-        (name.length < 2 ? form.name : form.phone).style.borderColor = '#c0392b';
+      var name = form.elements.namedItem("name").value.trim(), phone = form.phone.value.trim();
+      if (name.length < 2 || !form.elements.date.value) {
+        (name.length < 2 ? form.elements.namedItem("name") : form.elements.date).focus();
+        (name.length < 2 ? form.elements.namedItem("name") : form.elements.date).style.borderColor = '#c0392b';
         return;
       }
       var lines = ['حجز ترابيزة في زيتون', 'الاسم: ' + name, 'الموبايل: ' + phone,
                    'عدد الأفراد: ' + party, 'التاريخ: ' + (form.date.value || '—'), 'الساعة: ' + time];
       if (form.notes.value.trim()) lines.push('ملاحظات: ' + form.notes.value.trim());
-      window.open('https://wa.me/201000000000?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-      form.querySelector('button[type=submit]').textContent = 'تم — كمّل الإرسال في واتساب';
+      var view = form.querySelector(".demo-preview");
+      if (view) { view.textContent = lines.filter(function(line) { return !line.includes("رقم غير حقيقي"); }).join("\n"); view.hidden = false; view.focus(); }
     });
   }
 })();
