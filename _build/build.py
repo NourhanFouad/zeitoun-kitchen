@@ -7,7 +7,7 @@ BASE = "https://nourhanfouad.github.io/zeitoun-kitchen"
 SITE = "زيتون"
 PHONE = "+201000000000"
 PHONE_TXT = "0100 000 0000"
-ADDR = "١٤ شارع البرازيل، الزمالك، القاهرة"
+ADDR = "الزمالك، القاهرة"
 
 NAV = [
     ("الرئيسية", ""),
@@ -66,7 +66,7 @@ def header(path, depth):
     return f"""<header class="site" id="top"><div class="wrap nav">
 <a class="brand" href="{r}"><span class="mark">ز</span><span>زيتون<small>مطبخ مصري معاصر · الزمالك</small></span></a>
 <nav class="nav-links">{"".join(items)}</nav>
-<div class="nav-cta"><a class="btn btn-primary btn-sm" href="{r}reserve/">احجز ترابيزة</a>
+<div class="nav-cta"><a class="btn btn-primary btn-sm" href="{r}reserve/">جرّب الحجز</a>
 <button class="burger" aria-label="القائمة" aria-expanded="false" id="burger"><span></span></button></div>
 </div>
 <div class="mobile-menu" id="mmenu">{"".join(items)}<a href="{r}en/" hreflang="en">English</a><a class="btn btn-primary" href="{r}reserve/">احجز ترابيزة</a></div>
@@ -89,7 +89,7 @@ def footer(path, depth):
 <p class="fmeta">مفتوح يوميًا ١ظ–١٢م · آخر أوردر ١١:١٥م</p></div>
 <div><h4>الصفحات</h4>{links}</div>
 <div><h4>التواصل</h4><p><a href="tel:{PHONE}" dir="ltr">{PHONE_TXT}</a></p><p>{ADDR}</p>
-<p><a href="https://wa.me/201000000000" rel="noopener">واتساب المطعم</a></p></div>
+<p><a href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a></p></div>
 </div>
 <div class="fend"><span>© ٢٠٢٦ زيتون</span><span>صفحة تجريبية — الأطباق والأسعار للعرض فقط</span></div>
 </div></footer>
@@ -127,14 +127,14 @@ def hero(eyebrow, h1, lead, acts, proof, risks=None, figure=None):
 def seccTA(text, href, label="احجز ترابيزة"):
     return f'<div class="seccTA"><p>{text}</p><a class="btn btn-primary btn-sm" href="{href}">{label}</a></div>'
 
-def endcta(title="الخطوة الجاية بسيطة", text="احجز ترابيزة من صفحة الحجز، أو ابعت على واتساب لو عندك سؤال عن المنيو أو مناسبة.", depth=0, book="reserve/"):
+def endcta(title="الخطوة الجاية بسيطة", text="جرّب اختيار تاريخ وعدد أفراد وعاين طلب حجز. مفيش حجز حقيقي.", depth=0, book="reserve/"):
     r = "" if book.startswith("http") else rel("", depth)
     return f"""<section class="endcta"><div class="wrap inner"><div>
 <h2>{title}</h2><p>{text}</p>
-<ul class="risk"><li>تأكيد الحجز على واتساب في نفس اليوم</li><li>الترابيزة محفوظة ٢٠ دقيقة بعد الميعاد</li><li>إلغاء مجاني قبل ٣ ساعات</li></ul>
+<ul class="risk"><li>معاينة الحجز من غير إرسال</li><li>اختيار عدد الأفراد والساعة</li><li>عرض الرسالة داخل الموقع</li></ul>
 </div><div class="acts">
 <a class="btn btn-primary" href="{r}{book}">احجز ترابيزة</a>
-<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">اسأل على واتساب</a>
+<a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>
 </div></div></section>"""
 
 CATS = [
@@ -210,10 +210,10 @@ def build_home():
     depth = 0
     body = hero("مطبخ مصري معاصر · الزمالك، القاهرة",
         "أكل اتْربينا عليه، بشغل مطبخ محترم.",
-        "زيتون مطبخ مصري معاصر في ١٤ شارع البرازيل، الزمالك. منيو صغير بيتغير مع الموسم: مشويات على فحم بلدي، ملوخية مفرومة بالسكين، وحلويات بتتعمل في المطبخ. المطبخ مفتوح على الصالة.",
+        "زيتون مطبخ مصري معاصر في الزمالك. منيو صغير بيتغير مع الموسم: مشويات على فحم بلدي، ملوخية مفرومة بالسكين، وحلويات بتتعمل في المطبخ. المطبخ مفتوح على الصالة.",
         ['<a class="btn btn-primary" href="reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="menu/">شوف المنيو والأسعار</a>'],
         "٤.٨ من ٥ على جوجل · ٩٤١ مراجعة · ٣٤ ترابيزة · مفتوح لحد ١٢ بالليل",
-        ["تأكيد الحجز على واتساب في نفس اليوم", "الأسعار على المنيو، مفيش رسوم خدمة مخفية", "إلغاء مجاني قبل ٣ ساعات"],
+        ["معاينة الحجز من غير إرسال", "الأسعار على المنيو، مفيش رسوم خدمة مخفية", "إلغاء مجاني قبل ٣ ساعات"],
         img("room", "صالة مطعم زيتون بالليل", "(max-width:879px) 92vw, 42vw", depth, lazy=False))
     body += stats_band()
     body += f"""<section class="band"><div class="wrap">
@@ -240,15 +240,15 @@ def build_home():
     body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">كلام الزباين</div><h2>أمثلة لتقييمات الزباين</h2></div>
 {reviews()}</div></section>"""
     body += f"""<section class="band"><div class="wrap"><div class="split">
-<div class="reveal"><div class="eyebrow">الزيارة</div><h2>١٤ شارع البرازيل، الزمالك</h2>
+<div class="reveal"><div class="eyebrow">الزيارة</div><h2>الزمالك</h2>
 <p class="muted" style="margin-top:10px;color:#b3a795">الدور الأرضي، والدخول من الشارع. في مواقف بالتعاون مع جراج الشارع اللي جنبنا بعد ٨ بالليل.</p>
 <div class="ptable" style="margin-top:16px">
 <div class="row"><span>السبت – الخميس</span><b>١ظ – ١٢م</b></div>
 <div class="row"><span>الجمعة</span><b>٢م – ١٢م</b></div>
 <div class="row"><span>آخر أوردر</span><b>١١:١٥م</b></div>
-<div class="row"><span>الحجز</span><b>بالميعاد · واتساب أو تليفون</b></div>
+<div class="row"><span>الحجز</span><b>بالميعاد · معاينة الحجز</b></div>
 </div>
-<p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=Brazil+St+Zamalek+Cairo" target="_blank" rel="noopener">افتح على الخريطة</a></p></div>
+<p class="muted">الموقع على الخريطة غير متاح في النموذج.</p></div>
 <div class="fig reveal">{img("grand-room", "صالة المطعم من الداخل", "(max-width:879px) 92vw, 46vw", depth)}</div>
 </div>{seccTA("الترابيزات بتمتلي بعد ٨، خصوصاً الخميس والجمعة.", "reserve/", "احجز ترابيزة")}</div></section>"""
     body += endcta(depth=depth)
@@ -267,7 +267,7 @@ def build_menu_index():
         "المنيو بيتغير مع الموسم، فممكن تلاقي صنف مش موجود. اللي مكتوب هنا هو منيو الأسبوع ده، والأسعار نهائية — مفيش رسوم خدمة بتتضاف على الفاتورة.",
         ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../visit/">المواعيد والعنوان</a>'],
         "١٨ صنف · ٣ أقسام · أسعار بالجنيه المصري · منيو نباتي متاح",
-        ["الأسعار نهائية، مفيش رسوم خدمة", "أطباق نباتية في كل قسم", "الحجز بيتأكد على واتساب في نفس اليوم"])
+        ["الأسعار نهائية، مفيش رسوم خدمة", "أطباق نباتية في كل قسم", "معاينة الحجز من غير إرسال"])
     body += f'<section class="band"><div class="wrap">{catcards(depth)}{rows}{seccTA("عندك حساسية من حاجة أو طلب خاص؟ اكتبه في الحجز وبنرتبه.", "../reserve/", "احجز ترابيزة")}</div></section>'
     body += endcta(depth=depth)
     return page("menu/", "المنيو والأسعار | زيتون، الزمالك",
@@ -281,7 +281,7 @@ def build_category(c):
         c["lead"],
         ['<a class="btn btn-primary" href="../../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../">كل الأقسام</a>'],
         "الأسعار نهائية · المكوّنات من مزارع الفيوم · المطبخ مفتوح على الصالة",
-        ["أطباق نباتية متاحة", "الحجز بيتأكد في نفس اليوم"])
+        ["أطباق نباتية متاحة", "معاينة الحجز من غير إرسال"])
     body += f'<section class="band"><div class="wrap"><div class="dishgrid reveal">{cards}</div>{seccTA("المنيو بيتغير مع الموسم — لو صنف مش موجود، بنقولك قبل الأوردر.", "../../reserve/", "احجز ترابيزة")}</div></section>'
     body += endcta(depth=depth)
     return page(f"menu/{c['slug']}/", f"{c['name']} | منيو زيتون، الزمالك",
@@ -350,7 +350,7 @@ def build_about():
 <p>٣٤ ترابيزة، وترابيزة على التراس في الشتا. المطبخ مفتوح على آخر الصالة، وتقدر تشوف اللي بيحصل فيه من أي ترابيزة.</p>
 </div>
 <div class="fig reveal">{img("grand-room", "صالة المطعم من الداخل", "(max-width:879px) 92vw, 46vw", depth)}</div>
-</div>{seccTA("عندك مناسبة؟ ابعث على واتساب وبنبعتلك خيارات الترابيزات.", "../reserve/", "احجز ترابيزة")}</div></section>"""
+</div>{seccTA("شوف مثال لاختيار الترابيزة وعدد الأفراد.", "../reserve/", "احجز ترابيزة")}</div></section>"""
     body += endcta(depth=depth)
     return page("about/", "عن زيتون | مطبخ مصري معاصر في الزمالك",
                 "زيتون من ٢٠٢٠ في الزمالك: منيو موسم بـ١٨ صنف، أسعار مكتوبة، ومطبخ مفتوح على الصالة.", depth, body, trail=[("عن زيتون", "")])
@@ -358,7 +358,7 @@ def build_about():
 
 def build_visit():
     depth = 1
-    body = hero("الزيارة", "١٤ شارع البرازيل، الزمالك — الدور الأرضي.",
+    body = hero("الزيارة", "مثال لصفحة الزيارة في الزمالك.",
         "المطعم مفتوح كل يوم لحد ١٢ بالليل، وآخر أوردر ١١:١٥. الحجز بالميعاد، والترابيزة بتفضل محجوزة ٢٠ دقيقة بعد ميعادك. في مواقف بالتعاون مع جراج الشارع بعد ٨ بالليل.",
         ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', f'<a class="btn btn-ghost" href="tel:{PHONE}" dir="ltr">اتصل {PHONE_TXT}</a>'],
         "مفتوح ٧ أيام · ٣٤ ترابيزة · تراس في الشتا",
@@ -372,13 +372,13 @@ def build_visit():
 <div class="row"><span>المطبخ بيقفل</span><b>١١:٣٠م</b></div>
 </div>
 <h3 style="margin-top:22px;font-family:var(--f-disp)">إزاي توصل</h3>
-<p class="muted" style="margin-top:8px">من شارع ٢٦ يوليو، ادخل شارع البرازيل وامشي ٢٠٠ متر، المطعم على الشمال. أقرب مترو: الزمالك، وبعده ٨ دقايق مشي.</p>
-<p style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="https://maps.google.com/?q=Brazil+St+Zamalek+Cairo" target="_blank" rel="noopener">افتح على الخريطة</a></p></div>
+
+<p class="muted">الموقع على الخريطة غير متاح في النموذج.</p></div>
 <div class="fig reveal">{img("dining", "ترابيزات المطعم", "(max-width:879px) 92vw, 46vw", depth)}</div>
 </div>{seccTA("الخميس والجمعة بيمتلوا بعد ٨ — احجز قبلها بيوم.", "../reserve/", "احجز ترابيزة")}</div></section>"""
     body += endcta(depth=depth)
     return page("visit/", "الزيارة والمواعيد | زيتون، الزمالك",
-                "عنوان زيتون: ١٤ شارع البرازيل، الزمالك، القاهرة. مفتوح يوميًا ١ظ–١٢م. تليفون وواتساب.", depth, body, trail=[("الزيارة", "")])
+                "عنوان زيتون: الزمالك، القاهرة. مفتوح يوميًا ١ظ–١٢م. تليفون وواتساب.", depth, body, trail=[("الزيارة", "")])
 
 
 def build_reserve():
@@ -408,11 +408,11 @@ def build_reserve():
 <div class="row"><span>رسوم الحجز</span><b>مفيش</b></div>
 <div class="row"><span>الترابيزة بتفضل محجوزة</span><b>٢٠ دقيقة</b></div>
 <div class="row"><span>الإلغاء</span><b>قبل ٣ ساعات، مجاني</b></div>
-<div class="row"><span>مجموعات أكبر من ١٢</span><b>واتساب الأول</b></div>
+<div class="row"><span>مجموعات أكبر من ١٢</span><b>معاينة الحجز</b></div>
 </div>
-<p class="muted" style="font-size:.84rem;margin-top:14px">لو جاي في مناسبة، اكتبها في الملاحظات وبنبعتلك خيارات الترابيزات والمنيو المخصص.</p>
+<p class="muted" style="font-size:.84rem;margin-top:14px">تقدر تضيف ملاحظة تجريبية زي ترابيزة على التراس. النموذج مش بيرسلها.</p>
 </div>
-</div>{seccTA("مش لاقي ميعاد؟ ابعث على واتساب وبنشوف أقرب بديل.", "https://wa.me/201000000000", "اسأل على واتساب")}</div></section>"""
+</div>{seccTA("الأوقات المعروضة للتوضيح فقط.", "https://wa.me/201000000000", "معاينة الحجز")}</div></section>"""
     body += endcta(depth=depth)
     return page("reserve/", "حجز ترابيزة | زيتون، الزمالك",
                 "معاينة طلب حجز في زيتون: اختار العدد والتاريخ والساعة بدون حجز أو إرسال حقيقي.", depth, body, trail=[("الحجز", "")])
@@ -440,15 +440,15 @@ def build_en():
                    for n, d, p, im, tag in CATS[1]["dishes"])
     body = hero("Contemporary Egyptian kitchen · Zamalek, Cairo",
         "The food we grew up on, cooked properly.",
-        "Zeitoun is a contemporary Egyptian kitchen at 14 Brazil Street, Zamalek. A seasonal menu of 18 dishes: charcoal grills, molokhia chopped by hand, and desserts made in house. The kitchen is open to the room.",
-        ['<a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener">Book on WhatsApp</a>', '<a class="btn btn-ghost" href="../menu/">Menu and prices (Arabic)</a>'],
-        "4.8 of 5 on Google · 941 reviews · 34 tables · open until midnight",
-        ["Booking confirmed on WhatsApp the same day", "Prices on the menu, no service charge", "Free cancellation up to 3 hours before"],
+        "Zeitoun is a fictional contemporary Egyptian kitchen set in Zamalek. A seasonal menu of 18 dishes: charcoal grills, molokhia chopped by hand, and desserts made in house. The kitchen is open to the room.",
+        ['<a class="btn btn-primary" href="https://wa.me/201000000000" rel="noopener">Preview booking</a>', '<a class="btn btn-ghost" href="../menu/">Menu and prices (Arabic)</a>'],
+        "Sample Egyptian restaurant site · 18 dishes · Table request preview",
+        ["On-page booking preview only", "Prices on the menu, no service charge", "Free cancellation up to 3 hours before"],
         img("room", "The dining room at Zeitoun", "(max-width:879px) 92vw, 42vw", depth, lazy=False))
     body += f'<section class="band"><div class="wrap"><div class="sec-head"><div class="eyebrow">The menu</div><h2>Mains, with the price on every line</h2><p>Eighteen dishes, changed with the season. Nothing is added to the bill.</p></div><div class="ptable">{rows}</div></div></section>'
-    body += endcta("One next step", "Send a WhatsApp with the date, the time and how many of you. We confirm the same day.", depth=depth, book="https://wa.me/201000000000")
+    body += endcta("One next step", "Open the booking preview to see a sample request. Nothing is sent.", depth=depth, book="https://wa.me/201000000000")
     return page("en/", "Zeitoun — contemporary Egyptian kitchen in Zamalek, Cairo",
-                "Zeitoun, Zamalek: a seasonal Egyptian menu of 18 dishes, charcoal grills and prices on every line. Book on WhatsApp.", depth, body,
+                "Zeitoun, Zamalek: a seasonal Egyptian menu of 18 dishes, charcoal grills and prices on every line. Preview booking.", depth, body,
                 trail=[("English", "")], lang="en")
 
 
@@ -481,7 +481,7 @@ def label_demo():
         r='../'*len(relative.parts[:-1]) or './'
         if relative.name=='404.html':
             s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
-        notice='Portfolio demo · Sample prices and figures · No live bookings or messages' if en else 'بورتفوليو تجريبي · الأسعار والأرقام أمثلة · مفيش حجز أو إرسال حقيقي'
+        notice='Fictional business demo · Sample locations and prices · No bookings or messages' if en else 'موقع بورتفوليو لنشاط افتراضي · العناوين والأسعار أمثلة · مفيش حجز أو إرسال'
         s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
         s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
         s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
@@ -493,12 +493,12 @@ def label_demo():
             form=re.sub(r'(<input\b[^>]*name="name"[^>]*)(>)',r'\1 value="اسم تجريبي" maxlength="80"\2',form)
             form=re.sub(r'(<input\b[^>]*name="clinic"[^>]*)(>)',r'\1 value="عيادة تجريبية" maxlength="80"\2',form)
             form=re.sub(r'<input\s+[^>]*name="phone"[^>]*>', '<input name="phone" value="رقم غير حقيقي" disabled>',form)
-            form=re.sub(r'(<button[^>]*type="submit"[^>]*>).*?(</button>)',r'\1عاينوا الرسالة\2',form,flags=re.S)
+            form=re.sub(r'(<button[^>]*type="submit"[^>]*>).*?(</button>)',r'\1عاين الرسالة\2',form,flags=re.S)
             form=re.sub(r'<p class="fine"[^>]*>.*?</p>','',form,flags=re.S)
             form=form.replace('type="submit"','type="submit" disabled data-preview-submit')
-            return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدموا بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
+            return form.replace('</form>',f'<p class="fine">{previews[stem]} استخدم بيانات تجريبية فقط.</p><pre class="demo-preview" tabindex="-1" hidden></pre></form>')
         s=re.sub(r'<form\b[^>]*>.*?</form>',preview_form,s,flags=re.S)
-        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Portfolio demo. ' if en else 'نموذج بورتفوليو. '),s)
+        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")',lambda m:m[1]+('Fictional business demo. ' if en else 'نموذج بورتفوليو. '),s)
         page.write_text(s)
 
 if __name__ == "__main__":
