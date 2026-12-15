@@ -32,6 +32,7 @@
   }
 
   /* counters */
+  function arabic(x) { return String(x).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function runCounter(el) {
     var target = parseFloat(el.getAttribute('data-count'));
     var final = el.getAttribute('data-final') || String(target);
@@ -40,7 +41,9 @@
     function step(t) {
       var p = Math.min(1, (t - start) / dur), eased = 1 - Math.pow(1 - p, 3);
       var v = target * eased;
-      el.textContent = p < 1 ? (target % 1 ? v.toFixed(1) : Math.round(v)) : final;
+      el.textContent = p < 1
+        ? (target % 1 ? arabic(v.toFixed(1)) : arabic(Math.round(v).toLocaleString('en-US')))
+        : final;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
