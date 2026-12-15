@@ -113,7 +113,7 @@
         (name.length < 2 ? form.elements.namedItem("name") : form.elements.date).style.borderColor = '#c0392b';
         return;
       }
-      var lines = ['حجز ترابيزة في زيتون', 'الاسم: ' + name, 'الموبايل: ' + phone,
+      var lines = ['معاينة طلب ترابيزة · زيتون', 'الاسم: ' + name, 'الموبايل: ' + phone,
                    'عدد الأفراد: ' + party, 'التاريخ: ' + (form.date.value || '—'), 'الساعة: ' + time];
       if (form.notes.value.trim()) lines.push('ملاحظات: ' + form.notes.value.trim());
       var view = form.querySelector(".demo-preview");

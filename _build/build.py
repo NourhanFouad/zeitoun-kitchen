@@ -69,7 +69,7 @@ def header(path, depth):
 <div class="nav-cta"><a class="btn btn-primary btn-sm" href="{r}reserve/">جرّب الحجز</a>
 <button class="burger" aria-label="القائمة" aria-expanded="false" id="burger"><span></span></button></div>
 </div>
-<div class="mobile-menu" id="mmenu">{"".join(items)}<a href="{r}en/" hreflang="en">English</a><a class="btn btn-primary" href="{r}reserve/">احجز ترابيزة</a></div>
+<div class="mobile-menu" id="mmenu">{"".join(items)}<a href="{r}en/" hreflang="en">English</a><a class="btn btn-primary" href="{r}reserve/">جرّب الحجز</a></div>
 </header>
 """
 
@@ -93,11 +93,11 @@ def footer(path, depth):
 </div>
 <div class="fend"><span>© ٢٠٢٦ زيتون</span><span>صفحة تجريبية — الأطباق والأسعار للعرض فقط</span></div>
 </div></footer>
-<div class="mbar" id="mbar"><a class="btn call" href="tel:{PHONE}">اتصل</a><a class="btn btn-primary" href="{r}reserve/">احجز ترابيزة</a></div>
+<div class="mbar" id="mbar"><a class="btn call" href="{r}menu/">المنيو</a><a class="btn btn-primary" href="{r}reserve/">جرّب الحجز</a></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
 <button class="x" id="lbx" aria-label="إغلاق">✕</button><img id="lbimg" alt=""><div class="cap" id="lbcap"></div>
 <button class="pv" id="lbp" aria-label="السابق">›</button><button class="nx" id="lbn" aria-label="التالي">‹</button></div>
-<script src="{r}assets/js/main.js" defer></script>
+<script src="{r}assets/js/main.js?v=demo-2" defer></script>
 </body></html>
 """
 
@@ -133,7 +133,7 @@ def endcta(title="الخطوة الجاية بسيطة", text="جرّب اختي
 <h2>{title}</h2><p>{text}</p>
 <ul class="risk"><li>معاينة الحجز من غير إرسال</li><li>اختيار عدد الأفراد والساعة</li><li>عرض الرسالة داخل الموقع</li></ul>
 </div><div class="acts">
-<a class="btn btn-primary" href="{r}{book}">احجز ترابيزة</a>
+<a class="btn btn-primary" href="{r}{book}">جرّب الحجز</a>
 <a class="btn btn-ghost" href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a>
 </div></div></section>"""
 
@@ -211,7 +211,7 @@ def build_home():
     body = hero("مطبخ مصري معاصر · الزمالك، القاهرة",
         "أكل اتْربينا عليه، بشغل مطبخ محترم.",
         "زيتون مطبخ مصري معاصر في الزمالك. منيو صغير بيتغير مع الموسم: مشويات على فحم بلدي، ملوخية مفرومة بالسكين، وحلويات بتتعمل في المطبخ. المطبخ مفتوح على الصالة.",
-        ['<a class="btn btn-primary" href="reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="menu/">شوف المنيو والأسعار</a>'],
+        ['<a class="btn btn-primary" href="reserve/">جرّب الحجز</a>', '<a class="btn btn-ghost" href="menu/">شوف المنيو والأسعار</a>'],
         "٤.٨ من ٥ على جوجل · ٩٤١ مراجعة · ٣٤ ترابيزة · مفتوح لحد ١٢ بالليل",
         ["معاينة الحجز من غير إرسال", "الأسعار على المنيو، مفيش رسوم خدمة مخفية", "إلغاء مجاني قبل ٣ ساعات"],
         img("room", "صالة مطعم زيتون بالليل", "(max-width:879px) 92vw, 42vw", depth, lazy=False))
@@ -265,7 +265,7 @@ def build_menu_index():
             for n, d, p, im, tag in c["dishes"]) + "</div>"
     body = hero("المنيو", "١٨ صنف، وكل سعر مكتوب.",
         "المنيو بيتغير مع الموسم، فممكن تلاقي صنف مش موجود. اللي مكتوب هنا هو منيو الأسبوع ده، والأسعار نهائية — مفيش رسوم خدمة بتتضاف على الفاتورة.",
-        ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../visit/">المواعيد والعنوان</a>'],
+        ['<a class="btn btn-primary" href="../reserve/">جرّب الحجز</a>', '<a class="btn btn-ghost" href="../visit/">المواعيد والعنوان</a>'],
         "١٨ صنف · ٣ أقسام · أسعار بالجنيه المصري · منيو نباتي متاح",
         ["الأسعار نهائية، مفيش رسوم خدمة", "أطباق نباتية في كل قسم", "معاينة الحجز من غير إرسال"])
     body += f'<section class="band"><div class="wrap">{catcards(depth)}{rows}{seccTA("عندك حساسية من حاجة أو طلب خاص؟ اكتبه في الحجز وبنرتبه.", "../reserve/", "احجز ترابيزة")}</div></section>'
@@ -279,7 +279,7 @@ def build_category(c):
     cards = "".join(dish_card(d, depth) for d in c["dishes"])
     body = hero(f"المنيو · {c['name']}", c["name"] + " — " + c["tag"],
         c["lead"],
-        ['<a class="btn btn-primary" href="../../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../">كل الأقسام</a>'],
+        ['<a class="btn btn-primary" href="../../reserve/">جرّب الحجز</a>', '<a class="btn btn-ghost" href="../">كل الأقسام</a>'],
         "الأسعار نهائية · المكوّنات من مزارع الفيوم · المطبخ مفتوح على الصالة",
         ["أطباق نباتية متاحة", "معاينة الحجز من غير إرسال"])
     body += f'<section class="band"><div class="wrap"><div class="dishgrid reveal">{cards}</div>{seccTA("المنيو بيتغير مع الموسم — لو صنف مش موجود، بنقولك قبل الأوردر.", "../../reserve/", "احجز ترابيزة")}</div></section>'
@@ -292,7 +292,7 @@ def build_kitchen():
     depth = 1
     body = hero("المطبخ", "مطبخ مفتوح، وفحم بلدي، وخضار بتوصل الصبح.",
         "المطبخ في زيتون مفتوح على الصالة بالكامل. اللي بيطبخ بيشوف الصالة، واللي قاعد بيشوف طبقه بيتعمل. الخضار بتوصل من مزارع الفيوم كل يوم الصبح، والسمك من سوق العبور قبل الفجر.",
-        ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../menu/">شوف المنيو</a>'],
+        ['<a class="btn btn-primary" href="../reserve/">جرّب الحجز</a>', '<a class="btn btn-ghost" href="../menu/">شوف المنيو</a>'],
         "٦ سنين · مطبخ مفتوح · مشوى فحم بلدي · منيو بيتغير كل موسم",
         ["الأسعار نهائية على المنيو", "أطباق نباتية في كل قسم"])
     body += f"""<section class="band"><div class="wrap"><div class="split">
@@ -318,7 +318,7 @@ def build_gallery():
     figs = "".join(f'<figure class="{cl}" data-full="{rel("",depth)}assets/img/{n}-1200.jpg" data-cap="{c}" tabindex="0" role="button" aria-label="تكبير: {c}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>' for n, c, a, cl in GALLERY)
     body = hero("الصور", "المكان زي ما هو، بالليل.",
         "الصالة، المشوى، والمطبخ. اضغط على أي صورة تكبر، وامسك السهمين للتنقل.",
-        ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../visit/">العنوان والمواعيد</a>'],
+        ['<a class="btn btn-primary" href="../reserve/">جرّب الحجز</a>', '<a class="btn btn-ghost" href="../visit/">العنوان والمواعيد</a>'],
         "٦ صور · ٣٤ ترابيزة · مطبخ مفتوح على الصالة",
         ["زيارة بدون حجز مش مضمونة بعد ٨", "إلغاء مجاني قبل ٣ ساعات"])
     body += f'<section class="band"><div class="wrap"><div class="gal reveal">{figs}</div>{seccTA("المنيو فيه صور مرجعية لأطباق مختارة.", "../menu/", "شوف المنيو")}</div></section>'
@@ -331,7 +331,7 @@ def build_about():
     depth = 1
     body = hero("عن زيتون", "فتحنا ٢٠٢٠ بمطبخ صغير و١٤ ترابيزة.",
         "زيتون بدأ في ٢٠٢٠ في نفس المكان بـ١٤ ترابيزة ومنيو ١٢ صنف. بعد ٦ سنين بقوا ٣٤ ترابيزة و١٨ صنف، ونفس الفكرة: منيو صغير بيتغير مع الموسم، وأسعار مكتوبة.",
-        ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', '<a class="btn btn-ghost" href="../kitchen/">المطبخ</a>'],
+        ['<a class="btn btn-primary" href="../reserve/">جرّب الحجز</a>', '<a class="btn btn-ghost" href="../kitchen/">المطبخ</a>'],
         "٦ سنين · ٤.٨ من ٥ على جوجل · ٩٤١ مراجعة",
         ["الأسعار على المنيو", "أطباق نباتية في كل قسم"])
     body += f"""<section class="band"><div class="wrap"><div class="split">
@@ -360,7 +360,7 @@ def build_visit():
     depth = 1
     body = hero("الزيارة", "مثال لصفحة الزيارة في الزمالك.",
         "المطعم مفتوح كل يوم لحد ١٢ بالليل، وآخر أوردر ١١:١٥. الحجز بالميعاد، والترابيزة بتفضل محجوزة ٢٠ دقيقة بعد ميعادك. في مواقف بالتعاون مع جراج الشارع بعد ٨ بالليل.",
-        ['<a class="btn btn-primary" href="../reserve/">احجز ترابيزة</a>', f'<a class="btn btn-ghost" href="tel:{PHONE}" dir="ltr">اتصل {PHONE_TXT}</a>'],
+        ['<a class="btn btn-primary" href="../reserve/">جرّب الحجز</a>', f'<a class="btn btn-ghost" href="tel:{PHONE}" dir="ltr">اتصل {PHONE_TXT}</a>'],
         "مفتوح ٧ أيام · ٣٤ ترابيزة · تراس في الشتا",
         ["الترابيزة محفوظة ٢٠ دقيقة", "إلغاء مجاني قبل ٣ ساعات", "خيارات نباتية في كل قسم"])
     body += f"""<section class="band"><div class="wrap"><div class="split">
@@ -405,10 +405,10 @@ def build_reserve():
 </form>
 <div class="reveal">
 <div class="ptable">
-<div class="row"><span>رسوم الحجز</span><b>مفيش</b></div>
-<div class="row"><span>الترابيزة بتفضل محجوزة</span><b>٢٠ دقيقة</b></div>
-<div class="row"><span>الإلغاء</span><b>قبل ٣ ساعات، مجاني</b></div>
-<div class="row"><span>مجموعات أكبر من ١٢</span><b>معاينة الحجز</b></div>
+<div class="row"><span>الأوقات</span><b>أمثلة للعرض</b></div>
+
+
+
 </div>
 <p class="muted" style="font-size:.84rem;margin-top:14px">تقدر تضيف ملاحظة تجريبية زي ترابيزة على التراس. النموذج مش بيرسلها.</p>
 </div>
@@ -424,7 +424,7 @@ def build_404():
 <h1 style="font-family:var(--f-disp);font-size:clamp(1.4rem,4vw,2rem);margin-top:10px">الصفحة دي مش موجودة</h1>
 <p class="muted" style="margin-top:10px">يمكن اللينك قديم أو فيه غلطة. دي الصفحات اللي بتدور عليها غالبًا:</p>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
-<a class="btn btn-primary" href="/zeitoun-kitchen/reserve/">احجز ترابيزة</a>
+<a class="btn btn-primary" href="/zeitoun-kitchen/reserve/">جرّب الحجز</a>
 <a class="btn btn-ghost" href="/zeitoun-kitchen/menu/">المنيو</a>
 <a class="btn btn-ghost" href="/zeitoun-kitchen/visit/">العنوان</a>
 <a class="btn btn-ghost" href="/zeitoun-kitchen/">الرئيسية</a>
