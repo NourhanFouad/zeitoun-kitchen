@@ -91,7 +91,7 @@ def footer(path, depth):
 <div><h4>التواصل</h4><p><a href="tel:{PHONE}" dir="ltr">{PHONE_TXT}</a></p><p>{ADDR}</p>
 <p><a href="https://wa.me/201000000000" rel="noopener">معاينة الحجز</a></p></div>
 </div>
-<div class="fend"><span>© ٢٠٢٦ زيتون</span><span>صفحة تجريبية — الأطباق والأسعار للعرض فقط</span></div>
+<div class="fend"><span>© ٢٠٢٦ زيتون</span></div>
 </div></footer>
 <div class="mbar" id="mbar"><a class="btn call" href="{r}menu/">المنيو</a><a class="btn btn-primary" href="{r}reserve/">جرّب الحجز</a></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة">
@@ -120,7 +120,7 @@ def img(name, alt, sizes, depth, w=1200, h=900, lazy=True):
 def hero(eyebrow, h1, lead, acts, proof, risks=None, figure=None):
     r = '<ul class="risk">' + "".join(f"<li>{x}</li>" for x in risks) + "</ul>" if risks else ""
     return f"""<section class="p-hero"><div class="wrap"><div class="grid"><div>
-<p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="lead">{lead}</p>
+<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="acts">{"".join(acts)}</div><p class="proof">{proof}</p>{r}</div>
 {"<figure>"+figure+"</figure>" if figure else ""}</div></div></section>"""
 
@@ -217,7 +217,7 @@ def build_home():
         img("room", "صالة مطعم زيتون بالليل", "(max-width:879px) 92vw, 42vw", depth, lazy=False))
     body += stats_band()
     body += f"""<section class="band"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">المنيو</div><h2>منيو الموسم، بالأرقام</h2>
+<div class="sec-head reveal"><h2>منيو الموسم، بالأرقام</h2>
 <p>١٨ صنف بس. بنغيّرهم مع الموسم، والسعر مكتوب جنب كل طبق — مش «حسب الطلب».</p></div>
 {catcards(depth)}
 <div class="dishgrid" style="margin-top:22px">{dish_card(CATS[1]["dishes"][0], depth)}{dish_card(CATS[1]["dishes"][2], depth)}{dish_card(CATS[2]["dishes"][1], depth)}</div>
@@ -225,7 +225,7 @@ def build_home():
 </div></section>"""
     body += f'<section class="photoband"><img src="assets/img/grill-band-1600.jpg" srcset="assets/img/grill-band-900.jpg 900w, assets/img/grill-band-1600.jpg 1600w" sizes="100vw" width="1600" height="615" alt="مشويات على الفحم في زيتون" loading="lazy"></section>'
     body += f"""<section class="band"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">المطبخ</div><h2>تلات حاجات مش بنتنازل عنها</h2></div>
+<div class="sec-head reveal"><h2>تلات حاجات مش بنتنازل عنها</h2></div>
 <div class="dishgrid">
 <article class="dish-card"><div class="ph">{img("charcoal", "شوي على الفحم", "(max-width:679px) 92vw, 30vw", depth)}</div><div class="body"><h3>فحم بلدي، مش غاز</h3><p class="d">كل المشويات على فحم بلدي في مشوى مفتوح على الصالة. الدخان جزء من المكان، ومش بنحاول نخبيه.</p></div></article>
 <article class="dish-card"><div class="ph">{img("kitchen-chef", "الشيف في المطبخ", "(max-width:679px) 92vw, 30vw", depth)}</div><div class="body"><h3>مطبخ مفتوح</h3><p class="d">تقدر تشوف طبقك بيتعمل. الشيف بيخرج بنفسه لو في طبق اتأخر أو حاجة مش زي ما طلبتها.</p></div></article>
@@ -235,12 +235,12 @@ def build_home():
 </div></section>"""
     g = GALLERY[:3]
     figs = "".join(f'<figure class="{"g-wide" if i==0 else ""}" data-full="assets/img/{n}-1200.jpg" data-cap="{c}" tabindex="0" role="button" aria-label="تكبير: {c}">{img(n, a, "(max-width:719px) 92vw, 40vw", depth)}<figcaption>{c}</figcaption></figure>' for i, (n, c, a, cl) in enumerate(g))
-    body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">المكان</div><h2>الصالة زي ما هي</h2></div>
+    body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><h2>الصالة زي ما هي</h2></div>
 <div class="gal reveal">{figs}</div>{seccTA("٦ صور للمكان والمطبخ، بحجم كبير.", "gallery/", "شوف الصور")}</div></section>"""
-    body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><div class="eyebrow">كلام الزباين</div><h2>أمثلة لتقييمات الزباين</h2></div>
+    body += f"""<section class="band"><div class="wrap"><div class="sec-head reveal"><h2>أمثلة لتقييمات الزباين</h2></div>
 {reviews()}</div></section>"""
     body += f"""<section class="band"><div class="wrap"><div class="split">
-<div class="reveal"><div class="eyebrow">الزيارة</div><h2>الزمالك</h2>
+<div class="reveal"><h2>الزمالك</h2>
 <p class="muted" style="margin-top:10px;color:#b3a795">الدور الأرضي، والدخول من الشارع. في مواقف بالتعاون مع جراج الشارع اللي جنبنا بعد ٨ بالليل.</p>
 <div class="ptable" style="margin-top:16px">
 <div class="row"><span>السبت – الخميس</span><b>١ظ – ١٢م</b></div>
@@ -364,7 +364,7 @@ def build_visit():
         "مفتوح ٧ أيام · ٣٤ ترابيزة · تراس في الشتا",
         ["الترابيزة محفوظة ٢٠ دقيقة", "إلغاء مجاني قبل ٣ ساعات", "خيارات نباتية في كل قسم"])
     body += f"""<section class="band"><div class="wrap"><div class="split">
-<div class="reveal"><div class="eyebrow">المواعيد</div><h2>إمتى تلاقينا</h2>
+<div class="reveal"><h2>إمتى تلاقينا</h2>
 <div class="ptable" style="margin-top:14px">
 <div class="row"><span>السبت – الخميس</span><b>١ظ – ١٢م</b></div>
 <div class="row"><span>الجمعة</span><b>٢م – ١٢م</b></div>
@@ -392,9 +392,7 @@ def build_reserve():
         ["اختيار للتاريخ والعدد والساعة", "الأسعار في المنيو أمثلة", "مفيش دفع أو إرسال"])
     body += f"""<section class="band" id="form"><div class="wrap"><div class="split">
 <form class="bookform reveal" id="reserveform" novalidate>
-<div class="eyebrow" style="color:var(--saffron);font-size:.72rem;letter-spacing:.3em">عدد الأفراد</div>
 <div class="chips" id="partychips">{party_chips}</div>
-<div class="eyebrow" style="color:var(--saffron);font-size:.72rem;letter-spacing:.3em;margin-top:18px">الساعة</div>
 <div class="chips" id="timechips">{time_chips}</div>
 <label class="fld"><span>التاريخ</span><input type="date" name="date" required></label>
 <label class="fld"><span>الاسم</span><input name="name" required autocomplete="name" placeholder="اسمك"></label>
@@ -445,7 +443,7 @@ def build_en():
         "Sample Egyptian restaurant site · 18 dishes · Table request preview",
         ["On-page booking preview only", "Prices on the menu, no service charge", "Free cancellation up to 3 hours before"],
         img("room", "The dining room at Zeitoun", "(max-width:879px) 92vw, 42vw", depth, lazy=False))
-    body += f'<section class="band"><div class="wrap"><div class="sec-head"><div class="eyebrow">The menu</div><h2>Mains, with the price on every line</h2><p>Eighteen dishes, changed with the season. Nothing is added to the bill.</p></div><div class="ptable">{rows}</div></div></section>'
+    body += f'<section class="band"><div class="wrap"><div class="sec-head"><h2>Mains, with the price on every line</h2><p>Eighteen dishes, changed with the season. Nothing is added to the bill.</p></div><div class="ptable">{rows}</div></div></section>'
     body += endcta("One next step", "Open the booking preview to see a sample request. Nothing is sent.", depth=depth, book="https://wa.me/201000000000")
     return page("en/", "Zeitoun — contemporary Egyptian kitchen in Zamalek, Cairo",
                 "Zeitoun, Zamalek: a seasonal Egyptian menu of 18 dishes, charcoal grills and prices on every line. Preview booking.", depth, body,
@@ -482,7 +480,6 @@ def label_demo():
         if relative.name=='404.html':
             s=s.replace('<head>', f'<head><base href="/{stem}/">', 1)
         notice='Fictional business demo · Sample locations and prices · No bookings or messages' if en else 'موقع بورتفوليو لنشاط افتراضي · العناوين والأسعار أمثلة · مفيش حجز أو إرسال'
-        s=re.sub(r'(<body[^>]*>)',lambda m:m[1]+f'<div class="demo-note" lang="{"en" if en else "ar"}">{notice}</div>',s,count=1)
         s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
         s=re.sub(r'href="(?:tel:[^"]+|(?:\.\./)*https://wa\.me/[^"]+)"',f'href="{r}{route}/"',s)
         s=s.replace('0100 000 0000','معاينة الطلب').replace('+20 100 000 0000','Preview only')
